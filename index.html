@@ -250,14 +250,25 @@ body[data-entrance] > .wrap > main {padding:0}
 .life-tree img {display:block;width:100%;height:auto;max-height:65svh;object-fit:contain}
 /* The same artwork supplies the base stars and the rising light. */
 .life-stars {position:relative;isolation:isolate}
-.life-stars .life-glow {
+.life-stars .life-glow,.life-stars .life-flicker {
  position:absolute;inset:0;height:100%;pointer-events:none;
  filter:brightness(1.7) saturate(1.13);
  opacity:0;
 }
+.life-flicker {mask-image:radial-gradient(ellipse 22% 27% at var(--x) var(--y),#000 15%,transparent 100%)}
+.life-flicker.crown-left {--x:30%;--y:32%;--cycle:4.1s;--delay:1.8s}
+.life-flicker.crown-right {--x:70%;--y:34%;--cycle:5.3s;--delay:2.2s}
+.life-flicker.roots {--x:51%;--y:75%;--cycle:3.7s;--delay:1.2s}
 @media (prefers-reduced-motion:no-preference) {
+ .life-stars .life-flicker {animation:star-flicker var(--cycle) var(--delay) linear infinite}
  .life-stars .life-starlight {animation:tree-awaken 3.2s ease-out both}
  .life-stars .life-glow {animation:tree-rise 3.2s ease-out both,tree-shimmer 7s 3.2s ease-in-out infinite}
+}
+@keyframes star-flicker {
+ 0%,100% {opacity:0}
+ 17%,61% {opacity:.17}
+ 29%,79% {opacity:.64}
+ 41%,89% {opacity:.28}
 }
 @keyframes tree-awaken {
  from {filter:brightness(.33)}
@@ -475,6 +486,9 @@ function treeOfLife(){
    <div class="life-stars" aria-hidden="true">
     <img class="life-starlight" src="img/celestial-tree.jpg" alt="" width="1672" height="941">
     <img class="life-glow" src="img/celestial-tree.jpg" alt="" width="1672" height="941">
+    <img class="life-flicker crown-left" src="img/celestial-tree.jpg" alt="" width="1672" height="941">
+    <img class="life-flicker crown-right" src="img/celestial-tree.jpg" alt="" width="1672" height="941">
+    <img class="life-flicker roots" src="img/celestial-tree.jpg" alt="" width="1672" height="941">
    </div>
    <div class="life-title"><h1><strong>OI</strong><small>Organic Intelligence by Ether</small></h1><span class="life-cta">Tap to Enter</span></div>
   </a>
