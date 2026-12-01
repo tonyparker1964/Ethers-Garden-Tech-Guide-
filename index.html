@@ -240,14 +240,28 @@ main {padding-top:24px}
 .cdc-reference figure {margin:16px 0}
 .cdc-reference img {display:block;width:min(100%,480px);height:auto;border-radius:10px}
 .cdc-reference figcaption {margin-top:4px;color:var(--soft);font-size:15px}
+.obk{max-width:820px}.obk h2{font-size:clamp(26px,3.2vw,36px);margin:0 0 10px}.obk h3{font-size:21px;margin:26px 0 8px}.obk p,.obk li{font-size:17px;line-height:1.6}.obk a{color:var(--tom);font-weight:600;overflow-wrap:anywhere}.obk img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.obk table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px;display:block;overflow-x:auto}.obk th,.obk td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}.obk th{background:var(--card)}
+.obk blockquote{border-left:4px solid var(--tom);margin:12px 0;padding:6px 14px;background:var(--card);border-radius:0 10px 10px 0}
+.obk mark{background:#ffe58a;color:inherit;border-radius:3px}
+.obpn{display:flex;justify-content:space-between;gap:10px;margin:28px 0 10px;flex-wrap:wrap}.obpn button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 14px;font:inherit;cursor:pointer;color:var(--ink)}
+.obsr{display:flex;gap:8px;margin:12px 0}.obsr input{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+.obhit{display:block;padding:12px 6px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.obhit b{display:block}.obhit span{color:var(--soft);font-size:15px}
+.toc a small{display:block;color:var(--soft);font-size:14px;font-weight:400}
+.obk mark{background:#e8bb67;color:#21152c}.obk img{background:#fff}
 /* Tree of Life entrance */
 body[data-entrance] > .top,
 body[data-entrance] > .wrap > aside {display:none}
 body[data-entrance] > .wrap {display:block;max-width:none}
 body[data-entrance] > .wrap > main {padding:0}
-.life-entrance {max-width:1280px;margin:auto;padding:clamp(14px,3vw,36px);text-align:center}
-.life-tree {position:relative;display:block;overflow:hidden;border:1px solid #604c32;border-radius:18px;color:#fff0cb;text-decoration:none;background:#000}
-.life-tree img {display:block;width:100%;height:auto;max-height:65svh;object-fit:contain}
+body[data-entrance]{background:#000}
+.life-entrance {min-height:100svh;display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vh,32px) 0;text-align:center;background:#000}
+.life-tree {position:relative;display:block;width:100%;color:#fff0cb;text-decoration:none;background:#000;border-radius:12px}
+.life-tree:focus-visible{outline:3px solid #ffe2a9;outline-offset:-6px}
+.life-stars{width:min(100%,calc((100svh - clamp(210px,30vh,280px)) * 1.777));margin:0 auto}
+.life-tree img {display:block;width:100%;height:auto}
+.life-entrance{overflow:hidden}
+@media (max-width:700px) and (orientation:portrait){.life-stars{transform:scale(1.3);margin:9vw auto 11vw}}
 /* The same artwork supplies the base stars and the rising light. */
 .life-stars {position:relative;isolation:isolate}
 .life-stars .life-glow,.life-stars .life-flicker {
@@ -293,12 +307,12 @@ body[data-entrance] > .wrap > main {padding:0}
 .life-tree:hover .life-cta,.life-tree:focus-visible .life-cta {background:#ffe2a9}
 .life-tree:hover .life-title strong {color:#fff9e8}
 </style>
-<script src="data/pages.js"></script><script src="data/recipes.js"></script>
+<script src="data/pages.js"></script><script src="data/recipes.js"></script><script src="data/ourbook.js"></script>
 </head>
 <body>
 <header class="top">
  <div class="mast"><div class="brand"><span class="brand-orbit" aria-hidden="true">✧</span> OI Organic Intelligence by Ether</div>
- <nav class="vnav" aria-label="Views"><a class="homeb" href="#tree">Tree of Life</a><button class="homeb" id="homeb" type="button">⌂ Home</button><button class="homeb" id="chapb" type="button">Chapters</button><button class="homeb" id="askb" type="button">Ask Seedy</button><button class="homeb" id="toolb" type="button">Tools</button><a class="homeb" href="#water-filtration" data-tool="water-filtration">Water Filtration</a><a class="homeb" href="#backup-power" data-tool="backup-power">Backup Power</a></nav>
+ <nav class="vnav" aria-label="Views"><a class="homeb" href="#tree">Tree of Life</a><button class="homeb" id="homeb" type="button">⌂ Home</button><button class="homeb" id="chapb" type="button">Chapters</button><button class="homeb" id="askb" type="button">Ask Seedy</button><button class="homeb" id="toolb" type="button">Tools</button><a class="homeb" id="obb" href="#book">Our Book</a><a class="homeb" href="#water-filtration" data-tool="water-filtration">Water Filtration</a><a class="homeb" href="#backup-power" data-tool="backup-power">Backup Power</a></nav>
  </div>
  <div class="garden-hero">
   <h1>OI Organic Intelligence by Ether</h1>
@@ -393,7 +407,7 @@ function openPage(p,keepHash){p=Math.max(1,Math.min(N,p|0));const ts=terms($('#q
 }
 let cur=0;const go=p=>openPage(p);
 const TOC=[["Disclaimer","1"],["Acknowledgement","2"],["Introduction","3-4"],["Why Garden?","6-12"],["Reciprocity","13-16"],["Soil","17-19"],["Permaculture (Regenerative Tools and Perspectives)","20-31"],["Getting your first garden started","31-35"],["Cultivation and Companion Planting","36-85"],["Composting and Mulching","85-103"],["Harvesting and Seed Saving","104-127"],["Recipes","128-277"],["Regenerating Communities and Nurturing The “Gift Economy”","278-301"],["Phytoremediation and Mycoremediation","302-313"],["Regenerative Poetry and Short Stories","314-333"],["Super foods and Their Health Benefits","334-410"],["Additional Information On Boosting The Innate Immune System","410-415"],["Suggested Supplementary Reading and Regenerative Resources","416-427"],["References and Citations","428-429"]];
-function setView(v){delete document.body.dataset.entrance;['homeb','chapb','askb','toolb'].forEach(id=>$('#'+id).removeAttribute('aria-current'));if(v)$('#'+v).setAttribute('aria-current','page')}
+function setView(v){delete document.body.dataset.entrance;['homeb','chapb','obb','askb','toolb'].forEach(id=>$('#'+id).removeAttribute('aria-current'));if(v)$('#'+v).setAttribute('aria-current','page')}
 function reset(h){cur=0;$('#q').value='';sel.value='';if(h){if(location.hash!=='#'+h)history.replaceState(null,'','#'+h)}else if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
 function home(){reset('guide');setView('homeb');
  $('#main').innerHTML=`<nav class="grid quick-grid" aria-label="Garden and kitchen shortcuts">
@@ -402,6 +416,7 @@ function home(){reset('guide');setView('homeb');
  <a href="#cook" data-tool="cook"><b>Recipes &amp; cook mode</b><span>Cook with your harvest</span></a>
  <a href="#water-filtration" data-tool="water-filtration"><b>Water filtration</b><span>Choose treatment for your water source</span></a>
  <a href="#backup-power" data-tool="backup-power"><b>Backup power</b><span>Keep essential devices running</span></a>
+ <a href="#book" data-ob-home="1"><b>Our Book</b><span>Ether's own guide, 20 parts</span></a>
 </nav><article class="sum"><h2>What this book is about</h2><p class="by">Recipes for Reciprocity: The Regenerative Way From Seed To Table · Gavin Mounsey</p>
 <p><i>Recipes for Reciprocity</i> is a hands-on guide to growing your own food. It treats gardening as a way of giving back to the Earth for what it gives us. The author calls that “returning the gift,” and it's where the title comes from. Most of the book is practical how-to, wrapped in a spiritual and ecological philosophy.</p>
 <h3>The argument</h3>
@@ -423,15 +438,34 @@ function home(){reset('guide');setView('homeb');
 function chapters(){reset('chapters');setView('chapb');
  $('#main').innerHTML=`<div class="home"><h2>Table of Contents</h2><p>Click a chapter to open it, or type any plant, ingredient or technique in the search box above. Use quotes for an exact phrase.</p>
  <ol class="toc">${TOC.map((t,i)=>`<li><a href="#" data-p="${parseInt(t[1])+2}"><b>${i+1}. ${esc(t[0])}</b><i></i><span>Page ${t[1]}</span></a></li>`).join('')}</ol></div>`;window.scrollTo(0,0)}
+
+let OB=null;const loadOB=()=>OB?Promise.resolve(OB):(window.__OURBOOK?Promise.resolve(window.__OURBOOK):fetch('ourbook.json').then(r=>r.json())).then(d=>(OB=d.map(x=>Object.assign(x,{f:fold(x.t+' '+x.text)}))));
+function obFind(q,max){const ts=terms(q);if(!ts.length||!OB)return[];const r=[];OB.forEach((x,i)=>{let sc=0,ok=0;for(const t of ts){let n=0,j=0;while((j=x.f.indexOf(t,j))>-1){n++;j+=t.length}if(n){ok++;sc+=n}}if(ok)r.push({i,sc:(/^Further reading/.test(x.t)?-60:0)+sc+ok*50+(ts.every(t=>fold(x.t).includes(t))?40:0),ok})});
+ const full=r.filter(x=>x.ok===ts.length);return (full.length?full:r).sort((a,b)=>b.sc-a.sc).slice(0,max).map(({i})=>{const x=OB[i];const tf=fold(x.text);const t=ts.find(t=>tf.includes(t));const k=Math.max(0,tf.indexOf(t||'')-140);return{section:i,title:x.t,excerpt:(k?'…':'')+x.text.slice(k,k+420)+'…'}})}
+function ourBook(q){reset('book');setView('obb');$('#main').innerHTML='<div class="home"><p>Loading…</p></div>';
+ loadOB().then(()=>{$('#main').innerHTML=`<div class="home obk"><h2>Our Book</h2><p><i>Ether's Garden Tech Guide: Grow, Cook &amp; Ferment in Any Space</i> — our own field guide, written in our own words, inspired by Gavin Mounsey's <i>Recipes for Reciprocity</i>. Search it or pick a part.</p>
+ <form class="obsr" id="obsf"><input id="obq" type="search" placeholder="Search our book… e.g. backup power, SODIS, kratky" aria-label="Search our book" value="${esc(q||'')}"></form><div id="obres"></div>
+ <ol class="toc" id="obtoc">${OB.map((x,i)=>`<li><a href="#" data-ob="${i}"><b>${esc(x.t)}${x.subs.length?`<small>${esc(x.subs.join(' · '))}</small>`:''}</b></a></li>`).join('')}</ol></div>`;
+ const run=()=>{const v=$('#obq').value.trim();const h=obFind(v,30);$('#obtoc').hidden=!!v;$('#obres').innerHTML=v?(h.length?h.map(x=>`<a href="#" class="obhit" data-ob="${x.section}" data-obq="${esc(v)}"><b>${esc(x.title)}</b><span>${esc(x.excerpt)}</span></a>`).join(''):'<p>No matches in our book. Try the main search box for Gavin\'s book.</p>'):''};
+ let t;$('#obq').oninput=()=>{clearTimeout(t);t=setTimeout(run,200)};$('#obsf').onsubmit=e=>{e.preventDefault();run()};if(q)run();window.scrollTo(0,0)})}
+function obPart(i,q){loadOB().then(()=>{if(!OB[i]){ourBook();return}reset('book-'+i);setView('obb');const x=OB[i];
+ $('#main').innerHTML=`<article class="obk"><p class="meta"><a href="#" id="obback">← Our Book</a>${q?` · results for “${esc(q)}”`:''}</p><h2>${esc(x.t)}</h2><div id="obbody">${x.html}</div>
+ <div class="obpn">${i>0?`<button type="button" data-ob="${i-1}">← ${esc(OB[i-1].t)}</button>`:'<span></span>'}${i<OB.length-1?`<button type="button" data-ob="${i+1}">${esc(OB[i+1].t)} →</button>`:''}</div></article>`;
+ $('#obback').onclick=e=>{e.preventDefault();ourBook(q)};
+ let first=null;if(q){const ts=terms(q).filter(t=>t.length>2);if(ts.length){const w=document.createTreeWalker($('#obbody'),NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
+  for(const n of ns){const f=fold(n.nodeValue);const hits=[];for(const t of ts){let j=0;while((j=f.indexOf(t,j))>-1){hits.push([j,j+t.length]);j+=t.length}}if(!hits.length)continue;hits.sort((a,b)=>a[0]-b[0]);const fr=document.createDocumentFragment();let k=0;for(const[a,b]of hits){if(a<k)continue;fr.append(n.nodeValue.slice(k,a));const m=document.createElement('mark');m.textContent=n.nodeValue.slice(a,b);fr.append(m);first=first||m;k=b}fr.append(n.nodeValue.slice(k));n.replaceWith(fr)}}}
+ const hd=[...$('#obbody').querySelectorAll('h3')].find(h=>{const f=fold(h.textContent);return terms(q).every(t=>f.includes(t))});if(hd)hd.scrollIntoView({block:'start'});else if(first)first.scrollIntoView({block:'center'});else window.scrollTo(0,0)})}
 let SAMPLE,chatLog=[],busy=null;
 const sampleP=(window.claude&&window.claude.use)?window.claude.use('sample').catch(()=>null):Promise.resolve(null);
 sampleP.then(s=>{SAMPLE=s||null;if($('.chat'))drawChat()});
-const INSTR=`You are Seedy, the friendly garden guide inside "OI Organic Intelligence by Ether". You help readers with the book "Recipes for Reciprocity: The Regenerative Way From Seed To Table" by Gavin Mounsey (gardening, permaculture, composting, seed saving, recipes, fermentation, superfoods). Answer the reader using what the book says. Before answering, call search_book (try two or three different short queries if the first misses) and read_page on the most relevant pages for details like ingredients, amounts and steps. Cite pages as (p. N) using the printed page numbers the tools give. If the book doesn't cover something, say so plainly, then you may add a brief general note labelled as not from the book. For health or medical topics, say these are the author's views, not medical advice. Keep answers practical and short: short paragraphs, "- " bullets for lists or steps, **bold** sparingly. No headings.`;
+const INSTR=`You are Seedy, the friendly garden guide inside "OI Organic Intelligence by Ether". You help readers with the book "Recipes for Reciprocity: The Regenerative Way From Seed To Table" by Gavin Mounsey (gardening, permaculture, composting, seed saving, recipes, fermentation, superfoods). Answer the reader using what the book says. Before answering, call search_book (try two or three different short queries if the first misses) and read_page on the most relevant pages for details like ingredients, amounts and steps. Cite pages as (p. N) using the printed page numbers the tools give. You can also search "Our Book" (Ether's own guide, with extra sections on urban growing, clean water and water filters, kids' water cleaning, backup power, DIY battery boxes and off-grid energy, mushrooms, food forests, regrowing scraps and more) with search_our_book and read_our_book_section; cite those as (Our Book: section title). If neither book covers something, say so plainly, then you may add a brief general note labelled as not from the book. For health or medical topics, say these are the author's views, not medical advice. Keep answers practical and short: short paragraphs, "- " bullets for lists or steps, **bold** sparingly. No headings.`;
 function findPages(q,max){const ts=terms(q);if(!ts.length)return[];const run=all=>{const r=[];for(let p=1;p<=N;p++){const f=F[p];let sc=0,ok=0;for(const t of ts){let n=0,i=0;while((i=f.indexOf(t,i))>-1){n++;i+=t.length}if(n){ok++;sc+=n}}if(all?ok===ts.length:ok>0){const tl=fold(titleOf(p));r.push({p,sc:sc+ok*20+(ts.some(t=>tl.includes(t))?40:0)})}}return r};
  let h=run(true);if(!h.length)h=run(false);h.sort((a,b)=>b.sc-a.sc||a.p-b.p);
  return h.slice(0,max).map(({p})=>{const full=P[p-1].join(' ');const ff=fold(full);const i=Math.max(0,ff.indexOf(ts.find(t=>ff.includes(t))||'')-150);return{page:p-2,title:titleOf(p),chapter:CH[chOf(p)][0],excerpt:full.slice(i,i+450)}})}
 const TOOLS=[{name:'search_book',description:'Full-text search of the book. Returns up to 6 matching pages with printed page number, section title, chapter and an excerpt.',inputSchema:{type:'object',properties:{query:{type:'string',description:'A few keywords, e.g. "sauerkraut salt" or "three sisters"'}},required:['query']},
  execute:({query})=>({results:findPages(String(query||''),6)})},
+ {name:'search_our_book',description:'Search Our Book (Ether\'s Garden Tech Guide, the app owner\'s own book). Returns matching sections with excerpts.',inputSchema:{type:'object',properties:{query:{type:'string'}},required:['query']},execute:({query})=>{if(!OB)throw new Error('Our Book is still loading, try again');return{results:obFind(String(query||''),5)}}},
+ {name:'read_our_book_section',description:'Read one full section of Our Book by its section number from search_our_book.',inputSchema:{type:'object',properties:{section:{type:'integer'}},required:['section']},execute:({section})=>{const x=OB&&OB[section|0];if(!x)throw new Error('No such section');return{section:section|0,title:x.t,text:x.text.slice(0,9000)}}},
  {name:'read_page',description:'Read the full text of one printed page of the book (page numbers 1-432 as printed).',inputSchema:{type:'object',properties:{page:{type:'integer'}},required:['page']},
  execute:({page})=>{const p=(page|0)+2;if(p<1||p>N)throw new Error('No such page');return{page:p-2,title:titleOf(p),chapter:CH[chOf(p)][0],text:P[p-1].join('\n').slice(0,6000)||'(This page is mostly pictures.)'}}}];
 function md(t){let h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
@@ -465,7 +499,7 @@ function nav(kind){const n=$('#nav');$('#tc').setAttribute('aria-selected',kind=
  if(kind=='c'){n.innerHTML=CH.map(c=>`<a href="#" data-p="${c[1]}">${esc(c[0])}<span>${lab(c[1])}</span></a>`).join('');return}
  const f=fold($('#filt').value.trim());
  n.innerHTML=Object.entries(IX).map(([k,v])=>{const it=v.filter(x=>!f||fold(x[0]).includes(f));return it.length?`<h3>${esc(k)}</h3>`+it.map(x=>`<a href="#" data-p="${x[1]}">${esc(x[0])}<span>${lab(x[1])}</span></a>`).join(''):''}).join('')||'<div class="empty">No index entry — try the main search.</div>'}
-document.addEventListener('click',e=>{if(e.target.closest('#homeb,.hb')){home();return}if(e.target.closest('#chapb')){chapters();return}if(e.target.closest('#askb')){ask();return}
+document.addEventListener('click',e=>{if(e.target.closest('#homeb,.hb')){home();return}if(e.target.closest('#chapb')){chapters();return}if(e.target.closest('#askb')){ask();return}if(e.target.closest('#obb,[data-ob-home]')){e.preventDefault();ourBook();return}const ob=e.target.closest('[data-ob]');if(ob){e.preventDefault();obPart(+ob.dataset.ob,ob.dataset.obq||'');return}
  const v=e.target.closest('[data-view]');if(v){({homeb:home,chapb:chapters,askb:ask})[v.dataset.view]();return}
  const k=e.target.closest('[data-ask]');if(k){sendQ(k.dataset.ask);return}if(e.target.closest('#clr')){if(busy)busy.abort();chatLog=[];drawChat();return}const a=e.target.closest('[data-p]');if(a){e.preventDefault();openPage(+a.dataset.p);if(window.innerWidth<=860)$('#side').classList.remove('open')}
  const b=e.target.closest('[data-q]');if(b){$('#q').value=b.dataset.q;search(b.dataset.q)}});
@@ -506,8 +540,8 @@ function fromHash(){
   const heading=document.getElementById(route.slice(1));
   if(heading){history.replaceState(null,'',route);heading.scrollIntoView({block:'start'});heading.focus({preventScroll:true});return true}
  }
- const h=location.hash.match(/^#page-(c?)(\d+)$/);if(h){openPage(h[1]?+h[2]:+h[2]+2,true);return true}if(location.hash==='#chapters'){chapters();return true}if(location.hash==='#ask'){ask();return true}if(toolHash(location.hash.slice(1)))return true;return false}
-Promise.resolve(window.__PAGES).then(d=>{P=d;F=[''].concat(d.map(x=>fold(x.join(' '))));if(!fromHash())home()})
+ const h=location.hash.match(/^#page-(c?)(\d+)$/);if(h){openPage(h[1]?+h[2]:+h[2]+2,true);return true}if(location.hash==='#chapters'){chapters();return true}if(location.hash==='#ask'){ask();return true}if(location.hash==='#book'){ourBook();return true}{const m=location.hash.match(/^#book-(\d+)$/);if(m){obPart(+m[1]);return true}}if(toolHash(location.hash.slice(1)))return true;return false}
+loadOB().catch(()=>{});Promise.resolve(window.__PAGES).then(d=>{P=d;F=[''].concat(d.map(x=>fold(x.join(' '))));if(!fromHash())home()})
  .catch(()=>{$('#main').innerHTML='<div class="empty">The book text could not load. Reload the page to try again.</div>'});
 /* ===== Garden & kitchen tools ===== */
 const pg2=n=>n+2; // printed page -> pdf page
