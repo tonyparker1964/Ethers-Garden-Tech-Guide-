@@ -248,6 +248,32 @@ body[data-entrance] > .wrap > main {padding:0}
 .life-entrance {max-width:1280px;margin:auto;padding:clamp(14px,3vw,36px);text-align:center}
 .life-tree {position:relative;display:block;overflow:hidden;border:1px solid #604c32;border-radius:18px;color:#fff0cb;text-decoration:none;background:#000}
 .life-tree img {display:block;width:100%;height:auto;max-height:65svh;object-fit:contain}
+/* The same artwork supplies the base stars and the rising light. */
+.life-stars {position:relative;isolation:isolate}
+.life-stars .life-glow {
+ position:absolute;inset:0;height:100%;pointer-events:none;
+ filter:brightness(1.7) saturate(1.13);
+ opacity:0;
+}
+@media (prefers-reduced-motion:no-preference) {
+ .life-stars .life-starlight {animation:tree-awaken 3.2s ease-out both}
+ .life-stars .life-glow {animation:tree-rise 3.2s ease-out both,tree-shimmer 7s 3.2s ease-in-out infinite}
+}
+@keyframes tree-awaken {
+ from {filter:brightness(.33)}
+ to {filter:brightness(1)}
+}
+@keyframes tree-rise {
+ 0% {clip-path:inset(96% 0 0);opacity:0}
+ 20% {opacity:.74}
+ 74% {clip-path:inset(0 0 0);opacity:.61}
+ 100% {clip-path:inset(0 0 0);opacity:.15}
+}
+@keyframes tree-shimmer {
+ 0%,100% {opacity:.15}
+ 38% {opacity:.29}
+ 60% {opacity:.19}
+}
 .life-title {padding:0 12px clamp(16px,3vw,30px);text-shadow:0 3px 18px #14091b}
 .life-title strong,.life-title small {display:block}
 .life-title strong {font:clamp(60px,9vw,118px)/.96 "Young Serif",Georgia,serif}
@@ -446,7 +472,10 @@ function treeOfLife(){
  document.body.dataset.entrance='';
  $('#main').innerHTML=`<section class="life-entrance">
   <a class="life-tree" href="#guide" aria-label="Tap to Enter OI Organic Intelligence by Ether">
-   <img src="img/celestial-tree.jpg" alt="" width="1672" height="941">
+   <div class="life-stars" aria-hidden="true">
+    <img class="life-starlight" src="img/celestial-tree.jpg" alt="" width="1672" height="941">
+    <img class="life-glow" src="img/celestial-tree.jpg" alt="" width="1672" height="941">
+   </div>
    <div class="life-title"><h1><strong>OI</strong><small>Organic Intelligence by Ether</small></h1><span class="life-cta">Tap to Enter</span></div>
   </a>
  </section>`;
