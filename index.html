@@ -174,22 +174,87 @@ mark{background:var(--hit);color:inherit;border-radius:3px;padding:0 1px}
  .reader{grid-template-columns:minmax(0,1fr)}
  .reader .img{position:static}
 }
+/* Magnetric palette and shared surfaces */
+:root {
+ color-scheme: dark;
+ --bg:#100e20; --ink:#fff1d8; --soft:#c7bdd7; --line:#453758;
+ --card:#1d172e; --leaf:#e8bb67; --leafink:#21152c; --hit:#614777; --tom:#f2c97d;
+ --violet:#caabfa;
+}
+body {background:radial-gradient(ellipse at 82% 18%,#281939 0,transparent 48rem),var(--bg)}
+.top {background:#171229;color:var(--ink);padding:0 max(4vw,16px) 18px;border-bottom:1px solid var(--line)}
+.mast,.search-panel {max-width:1280px;margin-inline:auto}
+.mast {display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding:14px 0}
+.brand {display:flex;align-items:center;gap:10px;color:var(--tom);font-family:"Young Serif",Georgia,serif;font-size:18px}
+.brand-orbit {display:grid;place-items:center;border:1px solid #b18a55;border-radius:50%;width:32px;height:32px;box-shadow:inset 0 0 0 4px #31233c}
+.vnav {margin:0;gap:6px}
+.homeb,.menu {background:#241a37;color:var(--ink);border:1px solid var(--line)}
+.homeb[aria-current=page],.tabs button[aria-selected=true] {background:var(--leaf);color:var(--leafink);border-color:var(--leaf)}
+.homeb:hover,.menu:hover,.tips button:hover {border-color:var(--leaf)}
+.garden-hero {max-width:1280px;margin:0 auto 16px;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:#211631}
+.garden-hero h1 {font-size:clamp(26px,4vw,44px)}
+.garden-hero p {margin-top:12px;margin-bottom:0;max-width:36rem;opacity:1;color:var(--soft)}
+.garden-hero .hero-intro {display:none}
+body:has(#homeb[aria-current=page]) .garden-hero {
+ display:grid;align-content:center;min-height:clamp(310px,35vw,470px);padding:clamp(24px,5vw,72px);
+ background:linear-gradient(90deg,#140d24f5 0%,#160e24e8 25%,#190f2499 46%,#160e2414 74%),url("img/garden-dawn.jpg") 64% 45%/cover no-repeat,#211631;
+ border-color:#8c684b;
+}
+body:has(#homeb[aria-current=page]) .garden-hero h1 {max-width:12ch;font-size:clamp(38px,5.6vw,78px);color:#fff1ce;text-shadow:0 2px 20px #100a1b;text-wrap:initial}
+body:has(#homeb[aria-current=page]) .hero-intro {display:block;color:#f4d9a6;font-size:clamp(16px,1.7vw,22px)}
+body:has(#homeb[aria-current=page]) .garden-hero .credit {color:#f4e8d3}
+.search-panel {padding-top:2px}
+.sbar {max-width:none}
+.sbar input,.sbar select {background:#211832;color:var(--ink);border:1px solid #72587d}
+.sbar input::placeholder {color:var(--soft);opacity:1}
+.tips {opacity:1;color:var(--soft)}
+.tips button {background:#241a37;color:var(--ink);border:1px solid var(--line)}
+.wrap {max-width:1360px}
+aside {background:#181226;padding:20px 16px}
+.nav h3 {color:var(--violet)!important}
+.nav a:hover,.grid a:hover,.toc a:hover {background:#2a1e40;color:var(--tom)}
+main {padding-top:24px}
+.grid a,.res,.card {border-color:var(--line)}
+.grid a:hover {border-color:var(--leaf)}
+.quick-grid {margin:0 0 28px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.quick-grid a {padding:16px;background:linear-gradient(140deg,#311e46,#1c152c);border-top-color:#966d4f}
+.quick-grid a b {color:var(--tom);margin-bottom:5px}
+@media(max-width:650px) {
+ .mast {align-items:flex-start}
+ .homeb {padding-inline:10px;font-size:14px}
+ .garden-hero {padding:18px}
+ body:has(#homeb[aria-current=page]) .garden-hero {
+  align-content:end;min-height:440px;padding:22px;
+  background-image:linear-gradient(0deg,#140d24 3%,#140d24e8 35%,#190f2420 73%),url("img/garden-dawn.jpg");
+  background-position:67% center;
+ }
+ .garden-hero p {font-size:14px}
+ .sbar input,.sbar select {flex:1 1 100%;width:100%;font-size:16px}
+ .quick-grid {grid-template-columns:minmax(0,1fr)}
+}
 </style>
 <script src="data/pages.js"></script><script src="data/recipes.js"></script>
 </head>
 <body>
 <header class="top">
- <div class="hrow"><h1>Ether's Garden Tech Guide</h1></div>
+ <div class="mast"><div class="brand"><span class="brand-orbit" aria-hidden="true">✧</span> Ether’s Garden</div>
  <nav class="vnav" aria-label="Views"><button class="homeb" id="homeb" type="button">⌂ Home</button><button class="homeb" id="chapb" type="button">Chapters</button><button class="homeb" id="askb" type="button">Ask Seedy</button><button class="homeb" id="toolb" type="button">Tools</button></nav>
- <p>Built on the book <i>Recipes for Reciprocity: The Regenerative Way From Seed To Table</i> by Gavin Mounsey</p>
+ </div>
+ <div class="garden-hero">
+  <h1>Ether’s Garden Tech Guide</h1>
+  <p class="hero-intro">Grow from seed to table.</p>
+  <p class="credit">Based on <i>Recipes for Reciprocity</i> by Gavin Mounsey.</p>
+ </div>
+ <div class="search-panel">
  <form class="sbar" id="sf">
-  <input id="q" type="search" placeholder="Search the whole book… e.g. kimchi, seed saving, &quot;three sisters&quot;" autocomplete="off" aria-label="Search the book">
+  <input id="q" type="search" placeholder="Search plants, recipes, and techniques…" autocomplete="off" aria-label="Search the book">
   <select id="chap" aria-label="Limit to chapter"><option value="">All chapters</option></select>
  </form>
  <div class="tips">Try:
   <button data-q="sauerkraut">sauerkraut</button><button data-q="hot compost">hot compost</button><button data-q="&quot;seed saving&quot;">"seed saving"</button><button data-q="sourdough starter">sourdough starter</button><button data-q="companion planting tomato">companion planting tomato</button><button data-q="turmeric">turmeric</button>
  </div>
  <button class="menu" id="menu" type="button">Contents &amp; index</button>
+ </div>
 </header>
 <div class="wrap">
  <aside id="side">
@@ -271,7 +336,11 @@ const TOC=[["Disclaimer","1"],["Acknowledgement","2"],["Introduction","3-4"],["W
 function setView(v){['homeb','chapb','askb','toolb'].forEach(id=>$('#'+id).removeAttribute('aria-current'));if(v)$('#'+v).setAttribute('aria-current','page')}
 function reset(h){cur=0;$('#q').value='';sel.value='';if(h){if(location.hash!=='#'+h)history.replaceState(null,'','#'+h)}else if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
 function home(){reset('');setView('homeb');
- $('#main').innerHTML=`<article class="sum"><h2>What this book is about</h2><p class="by">Recipes for Reciprocity: The Regenerative Way From Seed To Table · Gavin Mounsey</p>
+ $('#main').innerHTML=`<nav class="grid quick-grid" aria-label="Garden and kitchen shortcuts">
+ <a href="#calendar" data-tool="calendar"><b>Planting calendar</b><span>Plan around your frost dates</span></a>
+ <a href="#companions" data-tool="companions"><b>Companion planting</b><span>Find plants that grow well together</span></a>
+ <a href="#cook" data-tool="cook"><b>Recipes &amp; cook mode</b><span>Cook with your harvest</span></a>
+</nav><article class="sum"><h2>What this book is about</h2><p class="by">Recipes for Reciprocity: The Regenerative Way From Seed To Table · Gavin Mounsey</p>
 <p><i>Recipes for Reciprocity</i> is a hands-on guide to growing your own food. It treats gardening as a way of giving back to the Earth for what it gives us. The author calls that “returning the gift,” and it's where the title comes from. Most of the book is practical how-to, wrapped in a spiritual and ecological philosophy.</p>
 <h3>The argument</h3>
 <p>Modern life mostly takes from the planet and gives nothing back, and the author thinks that harms both the land and us. His answer is to build living soil, grow some of your own food, save seed and share what you grow. He gives many reasons to garden: more nutritious and better-tasting food, saving money (his family tracked about $3,500 of produce in one year from half a suburban backyard), food security, pulling carbon back into the soil, helping bees, and a sense of purpose and gratitude. He contrasts money with what he calls “true wealth”: self-sufficiency, a lasting relationship with your land and inner peace.</p>
