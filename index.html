@@ -240,13 +240,60 @@ main {padding-top:24px}
 .cdc-reference figure {margin:16px 0}
 .cdc-reference img {display:block;width:min(100%,480px);height:auto;border-radius:10px}
 .cdc-reference figcaption {margin-top:4px;color:var(--soft);font-size:15px}
+/* The tree and opened fruit share the app's Magnetric palette. */
+body[data-orchard] > .top,
+body[data-orchard] > .wrap > aside {display:none}
+body[data-orchard] > .wrap {display:block;max-width:none}
+body[data-orchard] > .wrap > main {padding:0 0 48px}
+.orchard {max-width:1380px;margin:auto}
+.orchard-head {padding:clamp(24px,4vw,48px) 16px 18px;text-align:center}
+.orchard-head h1 {font-size:clamp(32px,5.5vw,72px);color:#fff0cb}
+.orchard-head p {margin:8px 0 16px;color:var(--soft)}
+.orchard-link {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #a17a55;color:#ffe3aa;background:#251933;text-decoration:none;font-weight:700}
+.orchard-link:hover {background:#47305a}
+.tree-stage {position:relative;isolation:isolate;aspect-ratio:16/9;background:#1a1232 url("img/magnetric-apple-tree.jpg") center/100% 100% no-repeat;border-block:1px solid #624562}
+.tree-fruit {--fruit-size:clamp(44px,5.3vw,72px);position:absolute;left:var(--x);top:var(--y);display:grid;place-items:center;width:var(--fruit-size);height:var(--fruit-size);transform:translate(-50%,-50%);color:#fff6dc;text-decoration:none;font-weight:700;font-size:clamp(13px,1.7vw,21px);isolation:isolate}
+.tree-fruit::before {content:"";position:absolute;inset:8% 4% 4%;z-index:-1;border:1px solid #ffc980;border-radius:45% 45% 44% 44% / 39% 39% 57% 57%;background:radial-gradient(ellipse at 30% 20%,#ff9b78,#b33155 48%,#591935 81%);box-shadow:0 3px 12px #140916,inset 0 -4px 10px #410f37}
+.tree-fruit::after {content:"";position:absolute;width:28%;height:15%;top:0;left:49%;border-radius:90% 0 90% 0;transform:rotate(-12deg);background:#b7c970;border:1px solid #354923}
+.tree-fruit.tool-fruit::before {background:radial-gradient(ellipse at 30% 20%,#ffd589,#9c552b 56%,#572746 83%)}
+.tree-fruit:hover,.tree-fruit:focus-visible {z-index:2;filter:brightness(1.2);outline-offset:2px;border-radius:14px}
+.fruit-index {max-width:1050px;margin:20px auto 0;padding:0 16px}
+.fruit-index summary {cursor:pointer;min-height:44px;padding:10px 0;color:var(--tom);font-weight:700}
+.fruit-index ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:6px 16px;padding:0;list-style:none}
+.fruit-index a {display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none}
+.fruit-index a:hover {border-color:var(--tom)}
+.fruit-index span {font-variant-numeric:tabular-nums;color:var(--tom);margin-right:6px}
+.apple-view {max-width:1090px;margin:0 auto;padding:0 16px}
+.apple-view .orchard-head {padding-top:18px}
+.apple-view .orchard-head h1 {font-size:clamp(27px,4.7vw,54px)}
+.apple-view > .orchard-link {margin-top:20px}
+.apple-halves {display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2vw,24px);align-items:stretch}
+.apple-half {margin:0;list-style:none;padding:clamp(12px,3vw,34px);min-height:250px;max-height:550px;overflow:auto;scrollbar-color:#a54b59 #eed09d;background:radial-gradient(ellipse at 42% 28%,#fff4d0,#edc38e);color:#341b29;border:clamp(5px,1vw,13px) solid #a93356;border-radius:38% 18% 21% 34% / 13% 11% 12% 17%;box-shadow:inset 0 0 0 3px #f5a077,0 12px 45px #0d071a;animation:split-left .36s ease-out both}
+.apple-half + .apple-half {border-radius:18% 38% 34% 21% / 11% 13% 17% 12%;animation-name:split-right}
+.apple-half li + li {margin-top:6px}
+.apple-seed {display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 9px;border-radius:12px;background:#fff7de9c;color:#391c30;border:1px solid #b68162;text-decoration:none;font-weight:700;line-height:1.2}
+.apple-seed::before {content:"";flex:0 0 auto;width:14px;height:19px;border-radius:75% 32% 65% 58%;transform:rotate(30deg);background:linear-gradient(120deg,#915533,#482033 75%);box-shadow:inset 0 0 0 1px #53262c}
+.apple-seed:hover,.apple-seed:focus-visible {background:#fff9e9;border-color:#6d2340;outline-color:#6d2340}
+.apple-seed small {margin-left:auto;white-space:nowrap;color:#573944;font-weight:600}
+.apple-view .fruit-index {padding:0}
+@keyframes split-left {from {transform:translateX(17%) rotate(4deg);opacity:.45}}
+@keyframes split-right {from {transform:translateX(-17%) rotate(-4deg);opacity:.45}}
+@media(max-width:620px) {
+ .tree-stage {aspect-ratio:5/4}
+ .tree-fruit {--fruit-size:44px}
+ .apple-halves {gap:5px}
+ .apple-half {padding:13px 7px;border-width:5px;min-height:165px}
+ .apple-seed {gap:5px;padding:5px;font-size:14px;flex-wrap:wrap}
+ .apple-seed::before {width:9px;height:13px}
+}
+@media(prefers-reduced-motion:reduce) {.apple-half {animation:none}}
 </style>
 <script src="data/pages.js"></script><script src="data/recipes.js"></script>
 </head>
 <body>
 <header class="top">
  <div class="mast"><div class="brand"><span class="brand-orbit" aria-hidden="true">✧</span> Ether’s Garden</div>
- <nav class="vnav" aria-label="Views"><button class="homeb" id="homeb" type="button">⌂ Home</button><button class="homeb" id="chapb" type="button">Chapters</button><button class="homeb" id="askb" type="button">Ask Seedy</button><button class="homeb" id="toolb" type="button">Tools</button><a class="homeb" href="#water-filtration" data-tool="water-filtration">Water Filtration</a><a class="homeb" href="#backup-power" data-tool="backup-power">Backup Power</a></nav>
+ <nav class="vnav" aria-label="Views"><a class="homeb" href="#tree">Apple Tree</a><button class="homeb" id="homeb" type="button">⌂ Home</button><button class="homeb" id="chapb" type="button">Chapters</button><button class="homeb" id="askb" type="button">Ask Seedy</button><button class="homeb" id="toolb" type="button">Tools</button><a class="homeb" href="#water-filtration" data-tool="water-filtration">Water Filtration</a><a class="homeb" href="#backup-power" data-tool="backup-power">Backup Power</a></nav>
  </div>
  <div class="garden-hero">
   <h1>Ether’s Garden Tech Guide</h1>
@@ -341,9 +388,9 @@ function openPage(p,keepHash){p=Math.max(1,Math.min(N,p|0));const ts=terms($('#q
 }
 let cur=0;const go=p=>openPage(p);
 const TOC=[["Disclaimer","1"],["Acknowledgement","2"],["Introduction","3-4"],["Why Garden?","6-12"],["Reciprocity","13-16"],["Soil","17-19"],["Permaculture (Regenerative Tools and Perspectives)","20-31"],["Getting your first garden started","31-35"],["Cultivation and Companion Planting","36-85"],["Composting and Mulching","85-103"],["Harvesting and Seed Saving","104-127"],["Recipes","128-277"],["Regenerating Communities and Nurturing The “Gift Economy”","278-301"],["Phytoremediation and Mycoremediation","302-313"],["Regenerative Poetry and Short Stories","314-333"],["Super foods and Their Health Benefits","334-410"],["Additional Information On Boosting The Innate Immune System","410-415"],["Suggested Supplementary Reading and Regenerative Resources","416-427"],["References and Citations","428-429"]];
-function setView(v){['homeb','chapb','askb','toolb'].forEach(id=>$('#'+id).removeAttribute('aria-current'));if(v)$('#'+v).setAttribute('aria-current','page')}
+function setView(v){delete document.body.dataset.orchard;['homeb','chapb','askb','toolb'].forEach(id=>$('#'+id).removeAttribute('aria-current'));if(v)$('#'+v).setAttribute('aria-current','page')}
 function reset(h){cur=0;$('#q').value='';sel.value='';if(h){if(location.hash!=='#'+h)history.replaceState(null,'','#'+h)}else if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
-function home(){reset('');setView('homeb');
+function home(){reset('guide');setView('homeb');
  $('#main').innerHTML=`<nav class="grid quick-grid" aria-label="Garden and kitchen shortcuts">
  <a href="#calendar" data-tool="calendar"><b>Planting calendar</b><span>Plan around your frost dates</span></a>
  <a href="#companions" data-tool="companions"><b>Companion planting</b><span>Find plants that grow well together</span></a>
@@ -425,7 +472,93 @@ sel.onchange=()=>search($('#q').value);
 $('#tc').onclick=()=>nav('c');$('#ti').onclick=()=>nav('i');$('#filt').oninput=()=>nav('i');
 $('#menu').onclick=()=>$('#side').classList.toggle('open');
 nav('c');
-function fromHash(){const h=location.hash.match(/^#page-(c?)(\d+)$/);if(h){openPage(h[1]?+h[2]:+h[2]+2,true);return true}if(location.hash==='#chapters'){chapters();return true}if(location.hash==='#ask'){ask();return true}if(toolHash(location.hash.slice(1)))return true;return false}
+const orchardExtras = [
+ {name:'Garden & kitchen tools', seeds:[
+  ['Urban gardening','#urban'],['Planting calendar','#calendar'],['Companion planting','#companions'],
+  ['Recipes & cook mode','#cook'],['Shopping list','#shopping'],['Ferment tracker','#ferments'],
+  ['Seed inventory','#seeds'],['Garden journal','#journal'],['Ask Seedy','#ask']
+ ]},
+ {name:'Water Filtration', seeds:[
+  ['Water sources & treatment','#water-filtration'],['DIY gravity filter','#water-filtration-gravity'],
+  ['Filtration experiments for kids','#water-filtration-kids'],['CDC emergency water guide','#water-filtration-cdc']
+ ]},
+ {name:'Backup Power', seeds:[
+  ['Compare power sources','#backup-power'],['Estimate battery needs','#backup-power-sizing'],
+  ['DIY portable power stations','#backup-power-diy'],['Power safety','#backup-power-safety']
+ ]}
+];
+const fruitRows = [
+ [16,[27,42,58,73]], [32,[12,27,42,58,73,88]],
+ [48,[9,25,41,59,75,91]], [64,[13,26,39,61,74,87]]
+];
+const orchardPositions = fruitRows.flatMap(([y,xs])=>xs.map(x=>[x,y]));
+const orchardNames = [...TOC.map(([title])=>title),...orchardExtras.map(({name})=>name)];
+const orchardPage = p=>p<3?'#page-c'+p:'#page-'+(p-2);
+
+function orchard(){
+ reset(location.hash==='#tree'?'tree':'');setView(null);
+ document.body.dataset.orchard='tree';
+ const fruitList=orchardNames.map((title,i)=>{
+  const [x,y]=orchardPositions[i];
+  const n=i+1;
+  return '<a class="tree-fruit '+(i>=TOC.length?'tool-fruit':'')+'" href="#fruit-'+n+'" style="--x:'+x+'%;--y:'+y+'%" aria-label="'+esc(n+'. '+title)+'" title="'+esc(title)+'">'+n+'</a>';
+ }).join('');
+ const index=orchardNames.map((title,i)=>'<li><a href="#fruit-'+(i+1)+'"><span>'+(i+1)+'</span>'+esc(title)+'</a></li>').join('');
+ $('#main').innerHTML='<section class="orchard"><div class="orchard-head"><h1 tabindex="-1">Ether’s Garden Tech Guide</h1><p>Pick an apple to open a chapter. Tap a seed to read a section.</p><a class="orchard-link" href="#guide">Enter the guide</a></div><div class="tree-stage" role="group" aria-label="Apple tree with chapter and tool shortcuts">'+fruitList+'</div><details class="fruit-index"><summary>Find a chapter or tool by name</summary><ul>'+index+'</ul></details></section>';
+ window.scrollTo(0,0);
+}
+
+function orchardSeeds(i){
+ if(i>=TOC.length)return {seeds:orchardExtras[i-TOC.length].seeds,pages:[]};
+ const start=parseInt(TOC[i][1],10)+2;
+ const end=i+1<TOC.length?parseInt(TOC[i+1][1],10)+2:N+1;
+ const topics=Object.values(IX).flat();
+ if(TOC[i][0]==='Recipes'){
+  topics.push(...(window.__RECIPES||[]).map(({t,p})=>[t,p]));
+ }
+ const seen=new Set();
+ const seeds=[['Chapter opening',orchardPage(start),lab(start)]];
+ if(i===0)seeds.unshift(['Book cover',orchardPage(1),'Cover']);
+ for(const [title,p] of topics.filter(([,p])=>p>=start&&p<end).sort((a,b)=>a[1]-b[1])){
+  const key=p+':'+fold(title).replace(/[^a-z0-9]/g,'');
+  if(seen.has(key))continue;
+  seen.add(key);
+  seeds.push([title,orchardPage(p),lab(p)]);
+ }
+ const pages=Array.from({length:Math.max(0,end-start-1)},(_,n)=>start+n+1);
+ if(seeds.length===1&&pages.length){
+  seeds.push(...pages.map(p=>['Page '+(p-2),orchardPage(p)]));
+  return {seeds,pages:[]};
+ }
+ return {seeds,pages};
+}
+
+function openedApple(i){
+ reset('fruit-'+(i+1));setView(null);
+ document.body.dataset.orchard='fruit';
+ const {seeds,pages}=orchardSeeds(i);
+ const seedLinks=items=>items.map(([name,url,label])=>'<li><a class="apple-seed" href="'+esc(url)+'"><span>'+esc(name)+'</span>'+(label?'<small>'+esc(label)+'</small>':'')+'</a></li>').join('');
+ const middle=Math.ceil(seeds.length/2);
+ const remaining=pages.length?'<details class="fruit-index"><summary>Browse every page in this chapter</summary><ul>'+seedLinks(pages.map(p=>['Page '+(p-2),orchardPage(p)]))+'</ul></details>':'';
+ $('#main').innerHTML='<section class="apple-view"><a class="orchard-link" href="#tree">← Back to the tree</a><div class="orchard-head"><h1 tabindex="-1">'+esc(orchardNames[i])+'</h1><p>Choose a seed to open its section.</p></div><div class="apple-halves"><ul class="apple-half" aria-label="Seeds in the left half">'+seedLinks(seeds.slice(0,middle))+'</ul><ul class="apple-half" aria-label="Seeds in the right half">'+seedLinks(seeds.slice(middle))+'</ul></div>'+remaining+'</section>';
+ window.scrollTo(0,0);
+ $('#main h1').focus({preventScroll:true});
+}
+
+function fromHash(){
+ const route=location.hash;
+ if(!route||route==='#tree'){orchard();return true}
+ if(route==='#guide'){home();return true}
+ const fruit=route.match(/^#fruit-(\d+)$/);
+ if(fruit&&+fruit[1]>0&&+fruit[1]<=orchardNames.length){openedApple(+fruit[1]-1);return true}
+ const subsection=route.match(/^#(water-filtration|backup-power)-(gravity|kids|cdc|sizing|diy|safety)$/);
+ if(subsection){
+  const section=(subsection[1]==='water-filtration'?waterFiltration:backupPower);
+  section();
+  const heading=document.getElementById(route.slice(1));
+  if(heading){history.replaceState(null,'',route);heading.scrollIntoView({block:'start'});heading.focus({preventScroll:true});return true}
+ }
+ const h=location.hash.match(/^#page-(c?)(\d+)$/);if(h){openPage(h[1]?+h[2]:+h[2]+2,true);return true}if(location.hash==='#chapters'){chapters();return true}if(location.hash==='#ask'){ask();return true}if(toolHash(location.hash.slice(1)))return true;return false}
 Promise.resolve(window.__PAGES).then(d=>{P=d;F=[''].concat(d.map(x=>fold(x.join(' '))));if(!fromHash())home()})
  .catch(()=>{$('#main').innerHTML='<div class="empty">The book text could not load. Reload the page to try again.</div>'});
 /* ===== Garden & kitchen tools ===== */
@@ -648,13 +781,13 @@ function waterFiltration(){
    <p class="src"><a href="https://www.nsf.org/consumer-resources/articles/standards-water-treatment-systems">NSF treatment standards</a> · <a href="https://info.nsf.org/Certified/DWTU/">NSF certified product directory</a> · <a href="https://www.cdc.gov/drinking-water/prevention/about-choosing-home-water-filters.html">CDC filter selection</a></p>
   </section>
   <section class="card">
-   <h3>DIY gravity filter demonstration</h3>
+   <h3 id="water-filtration-gravity" tabindex="-1">DIY gravity filter demonstration</h3>
    <p>Sensible Preparedness shows a Berkey-style setup with stacked five-gallon buckets and gravity-fed cartridges. The creator reports spending about $50 on the build and uses red dye to demonstrate a check for possible filter issues.</p>
    <p>A dye demonstration only shows what happens to that dye under those conditions. It cannot establish removal of germs, lead, PFAS, or other contaminants, or verify the assembled system’s performance. Use the video as a demonstration with water that is already safe to drink. For a drinking-water treatment problem, use a system verified for the specific concern.</p>
    <p class="src"><a href="https://www.youtube.com/watch?v=NV0NoPDtAO0">Watch the bucket-filter demonstration</a> · <a href="https://www.cdc.gov/drinking-water/prevention/about-choosing-home-water-filters.html">CDC filter selection</a></p>
   </section>
   <section class="card">
-   <h3>Three simple filtration experiments for kids</h3>
+   <h3 id="water-filtration-kids" tabindex="-1">Three simple filtration experiments for kids</h3>
    <p><strong>Experiment water only. Do not drink it.</strong> Use tap water mixed with a pinch of clean play sand and a few torn pieces of paper. Work over a tray, use unbreakable cups, and pour out the samples when finished.</p>
    <ol>
     <li><b>Let it settle.</b> Leave one sample undisturbed and watch the larger particles sink. Carefully pour the clearer top layer into another cup.</li>
@@ -672,7 +805,7 @@ function waterFiltration(){
   <details class="card cdc-reference" open>
    <summary>Read the CDC emergency water guide</summary>
 <article lang="en">
-<h2>How to Make Water Safe in an Emergency</h2>
+<h2 id="water-filtration-cdc" tabindex="-1">How to Make Water Safe in an Emergency</h2>
 <p>Source: Centers for Disease Control and Prevention, National Center for Environmental Health. Reviewed Sept. 19, 2024. <a href="https://www.cdc.gov/water-emergency/about/">Read the original CDC page</a>.</p>
 <h3>Key points</h3>
 <ul><li>After an emergency, your tap water may not be available or safe to use.</li><li>Use bottled, boiled, or treated water to avoid getting sick.</li><li>Boiling is the best way to kill germs in water.</li></ul>
@@ -762,11 +895,11 @@ function backupPower(){
 <tr><th scope="row">Installed battery or standby generator</th><td>Selected home circuits, such as refrigeration or a well pump</td><td>Have an electrician assess startup loads, isolation from the grid, and which circuits can run together. Ask whether the system can operate during a grid outage.</td></tr>
 </tbody></table></div>
 <section class="card">
-<h3>Estimate your battery needs</h3>
+<h3 id="backup-power-sizing" tabindex="-1">Estimate your battery needs</h3>
 <p>Multiply each device’s average watts by the hours it must run, then add the results. A 10 W lantern for 6 hours uses about 60 Wh. A measured average of 40 W for a refrigerator over 12 hours uses about 480 Wh. Together that is 540 Wh before inverter losses and reserve. Verify the power station can also handle the refrigerator’s startup surge.</p>
 </section>
 <section class="card">
-<h3>DIY portable power stations</h3>
+<h3 id="backup-power-diy" tabindex="-1">DIY portable power stations</h3>
 <p>Bearded Dad Outdoors demonstrates a battery, a 2,000 W pure sine wave inverter, and a crate. Those are the three main pieces shown in the video. An operating system also needs compatible charging and the protection, cables, mounting, and ventilation specified by the equipment makers. <a href="https://www.youtube.com/watch?v=gqHMOhpbrXk">Watch the three-component demonstration</a></p>
 <div class="scroll"><table class="tb">
 <thead><tr><th scope="col">Technique</th><th scope="col">What it does</th><th scope="col">What to verify</th></tr></thead>
@@ -782,7 +915,7 @@ function backupPower(){
 <p class="src"><a href="https://www.victronenergy.com/media/pg/Inverter_Smart/en/installation.html">Victron inverter installation manual</a> · <a href="https://www.victronenergy.com/media/pg/Manual_SmartSolar_MPPT_150-60_up_to_250-70/en/technical-specifications.html">Victron solar controller specifications</a> · <a href="https://www.ul.com/thecodeauthority/knowledgecenter/qa-portable-power-packs">UL portable power pack guidance</a></p>
 </section>
 <section class="card">
-<h3>Use backup power safely</h3>
+<h3 id="backup-power-safety" tabindex="-1">Use backup power safely</h3>
 <ul>
 <li>Keep fuel-powered generators outside, away from doors, windows, and vents. Use working carbon monoxide alarms with battery backup.</li>
 <li>Never plug a generator into a wall outlet to power your home. Have a qualified electrician install approved transfer equipment for a connection to home wiring.</li>
