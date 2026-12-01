@@ -246,13 +246,14 @@ body[data-entrance] > .wrap > aside {display:none}
 body[data-entrance] > .wrap {display:block;max-width:none}
 body[data-entrance] > .wrap > main {padding:0}
 .life-entrance {max-width:1280px;margin:auto;padding:clamp(14px,3vw,36px);text-align:center}
-.life-entrance h1 {font-size:clamp(28px,5vw,60px);color:#fff0cb;margin:0 0 18px}
-.life-tree {position:relative;display:block;overflow:hidden;border:1px solid #9b735b;border-radius:18px;color:#fff0cb;text-decoration:none;background:#1a1232}
-.life-tree img {display:block;width:100%;height:auto;max-height:70svh;object-fit:cover}
-.life-tree span {position:absolute;bottom:clamp(8px,3vw,28px);left:50%;transform:translateX(-50%);min-width:max-content;padding:8px 16px;border:1px solid #c99762;border-radius:12px;background:#1b1227f2}
-.life-tree strong,.life-tree small {display:block}
-.life-tree strong {font:clamp(18px,3vw,32px) "Young Serif",Georgia,serif}
-.life-tree:hover span {background:#47305a}
+.life-tree {position:relative;display:grid;overflow:hidden;border:1px solid #9b735b;border-radius:18px;color:#fff0cb;text-decoration:none;background:#1a1232}
+.life-tree img {grid-area:1/1;display:block;width:100%;height:auto;max-height:86svh;object-fit:cover}
+.life-tree::after {content:"";grid-area:1/1;background:linear-gradient(0deg,#140c22f5,transparent 56%);pointer-events:none}
+.life-title {grid-area:1/1;align-self:end;position:relative;z-index:1;padding:12px 12px clamp(16px,4vw,38px);text-shadow:0 3px 18px #14091b}
+.life-title strong,.life-title small {display:block}
+.life-title strong {font:clamp(62px,12vw,164px)/.96 "Young Serif",Georgia,serif}
+.life-title small {margin-top:7px;font-size:clamp(13px,1.7vw,20px);font-weight:600;color:#ffe2a9}
+.life-tree:hover .life-title strong {color:#fff9e8}
 @media(max-width:560px){.life-tree img {aspect-ratio:1;object-fit:cover}}
 </style>
 <script src="data/pages.js"></script><script src="data/recipes.js"></script>
@@ -444,10 +445,9 @@ function treeOfLife(){
  setView(null);
  document.body.dataset.entrance='';
  $('#main').innerHTML=`<section class="life-entrance">
-  <h1>OI Organic Intelligence by Ether</h1>
-  <a class="life-tree" href="#guide">
+  <a class="life-tree" href="#guide" aria-label="Enter OI Organic Intelligence by Ether through the Tree of Life">
    <img src="img/magnetric-apple-tree.jpg" alt="">
-   <span><strong>Tree of Life</strong><small>Enter the app</small></span>
+   <h1 class="life-title"><strong>OI</strong><small>Organic Intelligence by Ether</small></h1>
   </a>
  </section>`;
  window.scrollTo(0,0);
