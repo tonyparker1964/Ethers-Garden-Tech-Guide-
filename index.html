@@ -216,7 +216,7 @@ aside {background:#181226;padding:20px 16px}
 main {padding-top:24px}
 .grid a,.res,.card {border-color:var(--line)}
 .grid a:hover {border-color:var(--leaf)}
-.quick-grid {margin:0 0 28px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.quick-grid {margin:0 0 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%, 175px),1fr))}
 .quick-grid a {padding:16px;background:linear-gradient(140deg,#311e46,#1c152c);border-top-color:#966d4f}
 .quick-grid a b {color:var(--tom);margin-bottom:5px}
 @media(max-width:650px) {
@@ -340,6 +340,7 @@ function home(){reset('');setView('homeb');
  <a href="#calendar" data-tool="calendar"><b>Planting calendar</b><span>Plan around your frost dates</span></a>
  <a href="#companions" data-tool="companions"><b>Companion planting</b><span>Find plants that grow well together</span></a>
  <a href="#cook" data-tool="cook"><b>Recipes &amp; cook mode</b><span>Cook with your harvest</span></a>
+ <a href="#water-filtration" data-tool="water-filtration"><b>Water filtration</b><span>Choose treatment for your water source</span></a>
 </nav><article class="sum"><h2>What this book is about</h2><p class="by">Recipes for Reciprocity: The Regenerative Way From Seed To Table · Gavin Mounsey</p>
 <p><i>Recipes for Reciprocity</i> is a hands-on guide to growing your own food. It treats gardening as a way of giving back to the Earth for what it gives us. The author calls that “returning the gift,” and it's where the title comes from. Most of the book is practical how-to, wrapped in a spiritual and ecological philosophy.</p>
 <h3>The argument</h3>
@@ -472,7 +473,7 @@ const fmtD=d=>new Date(d+'T12:00:00').toLocaleDateString(undefined,{month:'short
 const addW=(d,w)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+Math.round(w*7));return x.toISOString().slice(0,10)};
 
 /* --- tools hub --- */
-const TL=[['urban','Urban gardening techniques','Containers, wicking beds, vertical growing, square foot gardening, Kratky hydroponics and soil safety — with sources'],['calendar','Planting calendar','When to start, sow and transplant the book\'s crops for your frost dates'],['companions','Companion planting','What grows well together — and what to keep apart'],['cook','Recipes & cook mode','All 82 recipes step by step, with scaling, timers and "what can I make?"'],['shopping','Shopping list','Ingredients from recipes plus your own items, checked off as you go'],['ferments','Ferment tracker','Track your krauts, kimchis, peppers and sourdough starter by day'],['seeds','Seed inventory','Your saved and bought seeds, with links to the seed-saving pages'],['journal','Garden journal','Dated notes on what you planted, saw and harvested']];
+const TL=[['water-filtration','Water filtration','Compare drinking-water treatment, rain barrel uses, and a DIY gravity-filter demonstration'],['urban','Urban gardening techniques','Containers, wicking beds, vertical growing, square foot gardening, Kratky hydroponics and soil safety — with sources'],['calendar','Planting calendar','When to start, sow and transplant the book\'s crops for your frost dates'],['companions','Companion planting','What grows well together — and what to keep apart'],['cook','Recipes & cook mode','All 82 recipes step by step, with scaling, timers and "what can I make?"'],['shopping','Shopping list','Ingredients from recipes plus your own items, checked off as you go'],['ferments','Ferment tracker','Track your krauts, kimchis, peppers and sourdough starter by day'],['seeds','Seed inventory','Your saved and bought seeds, with links to the seed-saving pages'],['journal','Garden journal','Dated notes on what you planted, saw and harvested']];
 function tools(){reset('tools');setView('toolb');$('#main').innerHTML=`<div class="home"><h2>Garden &amp; kitchen tools</h2><p>Built from the book's own growing guides, companion lists and recipes.</p><div class="grid tgrid">${TL.map(t=>`<a href="#" data-tool="${t[0]}"><b>${t[1]}</b><span>${t[2]}</span></a>`).join('')}</div></div>`;window.scrollTo(0,0)}
 function tview(id,title,body){reset(id);setView('toolb');$('#main').innerHTML=`<div class="tool"><div class="crumb"><a href="#" data-tool="">← All tools</a></div><h2>${title}</h2>${body}</div>`;window.scrollTo(0,0)}
 
@@ -612,7 +613,46 @@ function urban(){tview('urban','Urban gardening techniques',`<p>Ways to grow foo
  <p class="meta">Summaries are written in our own words; follow the source links for the full guidance. This isn't professional advice — your local extension office knows your area's soil and climate best.</p>`)}
 document.addEventListener('click',e=>{const j=e.target.closest('[data-ujump]');if(j){const s=document.getElementById('urb'+j.dataset.ujump);if(s)s.scrollIntoView({behavior:'smooth',block:'start'})}});
 
-const TOOLF={urban,calendar,companions:()=>companions(),cook,shopping,ferments,seeds,journal};
+function waterFiltration(){
+ tview('water-filtration','Water filtration',`
+ <div class="sum">
+  <p>Start with your water source and what you plan to use it for. The right treatment depends on which germs or chemicals are present.</p>
+  <section class="card">
+   <h3>City water, wells, and rain barrels</h3>
+   <ul>
+    <li><b>Public tap water.</b> Read your utility’s annual water quality report. If you suspect a problem at your own tap, ask your utility or health department about testing. <a href="https://www.epa.gov/ccr/ccr-information-consumers">EPA water quality reports</a></li>
+    <li><b>Private well.</b> Use a certified lab. EPA recommends annual testing for total coliform bacteria, nitrates, total dissolved solids, and pH. Ask your health department about local contaminants and retest after flooding or well repairs. If contamination is suspected, use a safe alternative while you get advice. After treatment, retest before resuming use. <a href="https://www.epa.gov/privatewells/protect-your-homes-water">EPA well testing</a> · <a href="https://www.cdc.gov/drinking-water/safety/guidelines-for-treating-well-water.html">CDC well treatment</a></li>
+    <li><b>Roof runoff.</b> Use untreated rain barrel water for ornamental plants. CDC recommends public tap water or bottled water where possible for watering edible plants, rinsing produce, cooking, and drinking. Screen the inlet and keep rainwater plumbing separate from drinking-water pipes. <a href="https://www.cdc.gov/drinking-water/about/collecting-rainwater-and-your-health-an-overview.html">CDC rainwater guidance</a></li>
+   </ul>
+  </section>
+  <section class="card">
+   <h3>Match the treatment to the problem</h3>
+   <div class="scroll"><table class="tb">
+    <thead><tr><th scope="col">Concern</th><th scope="col">What to look for</th></tr></thead>
+    <tbody>
+     <tr><td>Chlorine taste or odor</td><td>Activated carbon with an NSF/ANSI 42 claim for chlorine reduction.</td></tr>
+     <tr><td>Lead or another specific contaminant</td><td>A model with a certified reduction claim for that contaminant. NSF/ANSI 53 covers health-related claims. NSF/ANSI 58 covers reverse osmosis systems. Check the exact listing.</td></tr>
+     <tr><td>Germs in a well or other source</td><td>Ask your health department about the source and suitable treatment. NSF/ANSI 55 Class A UV is designed to inactivate microorganisms. UV does not remove chemicals.</td></tr>
+    </tbody>
+   </table></div>
+   <p>Look up the exact model and replacement cartridge. Confirm the contaminant claim and follow the installation, cleaning, and replacement schedule. Clear water and good taste cannot establish safety.</p>
+   <p class="src"><a href="https://www.nsf.org/consumer-resources/articles/standards-water-treatment-systems">NSF treatment standards</a> · <a href="https://info.nsf.org/Certified/DWTU/">NSF certified product directory</a> · <a href="https://www.cdc.gov/drinking-water/prevention/about-choosing-home-water-filters.html">CDC filter selection</a></p>
+  </section>
+  <section class="card">
+   <h3>DIY gravity filter demonstration</h3>
+   <p>Sensible Preparedness shows a Berkey-style setup with stacked five-gallon buckets and gravity-fed cartridges. The creator reports spending about $50 on the build and uses red dye to demonstrate a check for possible filter issues.</p>
+   <p>A dye demonstration only shows what happens to that dye under those conditions. It cannot establish removal of germs, lead, PFAS, or other contaminants, or verify the assembled system’s performance. Use the video as a demonstration with water that is already safe to drink. For a drinking-water treatment problem, use a system verified for the specific concern.</p>
+   <p class="src"><a href="https://www.youtube.com/watch?v=NV0NoPDtAO0">Watch the bucket-filter demonstration</a> · <a href="https://www.cdc.gov/drinking-water/prevention/about-choosing-home-water-filters.html">CDC filter selection</a></p>
+  </section>
+  <section class="card">
+   <h3>During a water advisory</h3>
+   <p>Follow instructions from your utility or health department. During a boil-water advisory, use safe bottled water or boil as directed, even if you have a household filter. If officials suspect fuel or toxic chemicals, use another safe water source. Boiling or disinfecting does not remove that hazard.</p>
+   <p class="src"><a href="https://www.cdc.gov/water-emergency/about/">CDC emergency water guidance</a></p>
+  </section>
+ </div>`);
+}
+
+const TOOLF={'water-filtration':waterFiltration,urban,calendar,companions:()=>companions(),cook,shopping,ferments,seeds,journal};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tool]');if(t){e.preventDefault();(t.dataset.tool?TOOLF[t.dataset.tool]:tools)();return}
  const r=e.target.closest('[data-rec]');if(r){e.preventDefault();recipe(+r.dataset.rec);return}
  const p=e.target.closest('[data-plant]');if(p){companions(p.dataset.plant);return}
