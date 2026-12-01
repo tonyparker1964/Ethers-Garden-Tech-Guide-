@@ -190,6 +190,7 @@ body {background:radial-gradient(ellipse at 82% 18%,#281939 0,transparent 48rem)
 .vnav {margin:0;gap:6px}
 .homeb,.menu {background:#241a37;color:var(--ink);border:1px solid var(--line)}
 .homeb[aria-current=page],.tabs button[aria-selected=true] {background:var(--leaf);color:var(--leafink);border-color:var(--leaf)}
+.vnav a.homeb {display:inline-flex;align-items:center;text-decoration:none}
 .homeb:hover,.menu:hover,.tips button:hover {border-color:var(--leaf)}
 .garden-hero {max-width:1280px;margin:0 auto 16px;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:#211631}
 .garden-hero h1 {font-size:clamp(26px,4vw,44px)}
@@ -245,7 +246,7 @@ main {padding-top:24px}
 <body>
 <header class="top">
  <div class="mast"><div class="brand"><span class="brand-orbit" aria-hidden="true">✧</span> Ether’s Garden</div>
- <nav class="vnav" aria-label="Views"><button class="homeb" id="homeb" type="button">⌂ Home</button><button class="homeb" id="chapb" type="button">Chapters</button><button class="homeb" id="askb" type="button">Ask Seedy</button><button class="homeb" id="toolb" type="button">Tools</button></nav>
+ <nav class="vnav" aria-label="Views"><button class="homeb" id="homeb" type="button">⌂ Home</button><button class="homeb" id="chapb" type="button">Chapters</button><button class="homeb" id="askb" type="button">Ask Seedy</button><button class="homeb" id="toolb" type="button">Tools</button><a class="homeb" href="#water-filtration" data-tool="water-filtration">Water Filtration</a><a class="homeb" href="#backup-power" data-tool="backup-power">Backup Power</a></nav>
  </div>
  <div class="garden-hero">
   <h1>Ether’s Garden Tech Guide</h1>
